@@ -35,9 +35,19 @@
 # muzzle allocates no region and links no runtime archive, so it imports
 # neither. Function placement changes the objects' bytes, and no case moves.
 
+# ## The pin: 0.2.42 (2026-11-30)
+#
+# The linux x86-64 digest was read twice from wolf-lang release 462649415
+# and equals the release's own digest. v0.2.42 names commit 95e4053. Its
+# native ABI is wolf-abi-3: the list header and the runtime's list entries
+# change (__wolf_rt_list32_*). muzzle uses no List and links no runtime
+# archive, so it imports none of them. Its hosted link now carries GCC's
+# unwinder statically; muzzle's objects are --emit=obj and its programs are
+# linked by clang, so that does not reach it.
+
 [wolf]
-version = "0.2.41"
+version = "0.2.42"
 repo = "wolffe-lang/wolf-lang"
-rev = "0261597230b46f17f7a894c5558452c19fa31b96"
-version_line = "wolf 0.2.41 (wolfgang, pin 0261597)"
-x86_64-unknown-linux-gnu = "e7ec4cde06db2f2235ae82e3dff1db06f6b8e37249c883a3a35bdee8c86b8c34"
+rev = "95e4053fc4cb818e18454057bc5557f75d5571c3"
+version_line = "wolf 0.2.42 (wolfgang, pin 95e4053)"
+x86_64-unknown-linux-gnu = "6c4e02cefc1caf58b3fdf53364723ffac6d7be24c57ed6a739f7cf09271d179c"
