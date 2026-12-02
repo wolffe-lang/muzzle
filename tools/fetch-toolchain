@@ -6,6 +6,7 @@
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 pin="$root/wolf-toolchain.toml"
+. "$root/tools/lib-fetch.sh"
 key() { sed -n "s/^$1 = \"\(.*\)\"$/\1/p" "$pin" | head -1; }
 ver=$(key version); repo=$(key repo); line=$(key version_line)
 host=x86_64-unknown-linux-gnu
@@ -17,7 +18,7 @@ mkdir -p "$dest"
 if [ -n "${WOLF_ARCHIVE:-}" ]; then
   cp "$WOLF_ARCHIVE" "$dest/$name"
 else
-  curl -sSfL -o "$dest/$name" "https://github.com/$repo/releases/download/v$ver/$name"
+  fetch_url "https://github.com/$repo/releases/download/v$ver/$name" "$dest/$name"
 fi
 got=$(sha256sum "$dest/$name" | cut -d' ' -f1)
 if [ "$got" != "$want" ]; then
