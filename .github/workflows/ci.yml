@@ -118,6 +118,10 @@ jobs:
         shell: bash
         run: tools/build ${{ matrix.tier }}
 
+      - name: difftest self-test (${{ matrix.tier }})
+        shell: bash
+        run: tests/difftest-selftest ${{ matrix.tier }}
+
       - name: difftest (${{ matrix.tier }})
         shell: bash
         run: tools/difftest ${{ matrix.tier }}
