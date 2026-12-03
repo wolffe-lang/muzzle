@@ -47,7 +47,7 @@ holds() {
 }
 want "files are compared" "FAIL files_differ: the files it wrote differ"
 want "stderr is compared" "FAIL stderr_differs: stderr differs"
-want "stdout is compared" "FAIL stdout_differs: stdout differs"
+want "stdout is compared" "FAIL stdout_is_not_compared: stdout differs"
 want "the exit status is compared" "FAIL exit_differs: exit glibc=0 muzzle=3"
 want_prefix "the control passes" "PASS same exit=0 lines=1 stderr=12 files=1$"
 want_prefix "stdin reaches the case" "PASS stdin_echo exit=0 lines=2 "
